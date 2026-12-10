@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacidad y términos | sabalab.es</title>
-  <meta name="description" content="Aviso de privacidad y términos de uso de sabalab.es y sus demostraciones técnicas." />
+  <title>Privacidad y términos | Adrián Sabater Perales</title>
+  <meta name="description" content="Aviso de privacidad y términos de uso de sabalab.es, portfolio y laboratorio personal de Adrián Sabater Perales." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,38 +14,37 @@
   />
   <link rel="stylesheet" href="/styles.css" />
 </head>
-<body>
-  <main class="container" style="padding-block: var(--space-700); max-width: 780px;">
-    <nav style="margin-bottom: var(--space-500);" aria-label="Volver al inicio">
+<body class="page-dark">
+  <main class="container legal-shell">
+    <nav class="legal-nav" aria-label="Volver al inicio">
       <a href="/" class="btn btn-secondary button-sm">Volver a sabalab.es</a>
     </nav>
 
     <header class="section-header">
-      <span class="caption-1 text-secondary mono">sabalab.es</span>
+      <span class="caption-3 mono text-vermilion">SABALAB.ES · VALÈNCIA</span>
       <h1 class="heading-2">Privacidad y términos de uso</h1>
     </header>
 
-    <section id="privacidad" class="benefit-card" style="margin-bottom: var(--space-300);">
-      <h2 class="heading-5">Política de privacidad</h2>
-      <p class="body-3 text-secondary">
-        Esta página estática no instala cookies de seguimiento, no utiliza rastreadores publicitarios
-        ni almacena datos personales en servidor. El formulario de contacto valida los campos en tu propio
-        navegador y abre tu cliente de correo habitual solo cuando decides enviarlo.
-      </p>
-      <p class="body-3 text-secondary">
-        El tráfico público se enruta a través de Cloudflare para proporcionar cifrado HTTPS y protección
-        básica frente a abusos de red.
-      </p>
-    </section>
+    <div class="legal-stack">
+      <section id="privacidad" class="legal-card">
+        <h2 class="heading-5">Política de privacidad</h2>
+        <p class="body-3 text-secondary">
+          Esta página personal no utiliza cookies de rastreo ni herramientas de analítica invasivas ni almacena datos personales en servidor.
+          El formulario de contacto valida tus campos directamente en el navegador y solo abre tu cliente de correo si tú decides enviar el mensaje.
+        </p>
+        <p class="body-3 text-secondary">
+          El tráfico público hacia sabalab.es se enruta mediante Cloudflare Tunnel para ofrecer cifrado HTTPS y protección básica de red.
+        </p>
+      </section>
 
-    <section id="terminos" class="benefit-card">
-      <h2 class="heading-5">Términos de uso</h2>
-      <p class="body-3 text-secondary">
-        Las aplicaciones enlazadas en los subdominios de sabalab.es son demostraciones técnicas y proyectos
-        personales mantenidos por Adrián Sabater Perales en infraestructura propia. Se ofrecen con fines
-        informativos y de evaluación técnica, sin garantía de disponibilidad comercial ininterrumpida.
-      </p>
-    </section>
+      <section id="terminos" class="legal-card">
+        <h2 class="heading-5">Términos de uso</h2>
+        <p class="body-3 text-secondary">
+          Los proyectos y demostraciones accesibles en los subdominios de sabalab.es pertenecen a Adrián Sabater Perales y sus respectivos equipos de hackathon.
+          Se publican con fines académicos, demostrativos y de evaluación profesional, sin compromiso de disponibilidad comercial continua.
+        </p>
+      </section>
+    </div>
   </main>
 </body>
 </html>
