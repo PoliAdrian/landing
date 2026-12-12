@@ -3,41 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruta no encontrada | Adrián Sabater Perales</title>
+  <title>Ruta no encontrada · Adrián Sabater Perales</title>
   <meta name="robots" content="noindex" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+  <meta name="theme-color" content="#161616" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,0,1,700..900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=3" />
+
+  <link rel="stylesheet" href="/styles.css?v=4" />
 </head>
-<body>
-  <div class="sky-backdrop" aria-hidden="true"></div>
-  <main class="container subpage-shell">
-    <section class="aero-glass subpage-card">
-      <div class="status-pill caption-3 mono">
-        <span class="mint-orb" aria-hidden="true"></span>
-        <span>ERROR 404 · SABALAB.ES</span>
+<body class="subpage-body">
+  <header class="site-header">
+    <nav class="floating-nav" aria-label="Navegación principal">
+      <a href="/" class="nav-brand" aria-label="Adrián Sabater, volver a portada">
+        <span class="nav-brand-text">as<span class="nav-brand-dot" aria-hidden="true">.</span></span>
+      </a>
+
+      <div class="nav-capsules">
+        <div class="nav-capsule nav-capsule-actions">
+          <a href="/" class="nav-action-link">Portada</a>
+          <a
+            href="https://www.linkedin.com/in/adrian-sabater-perales"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-cta-pill"
+          >
+            LinkedIn
+          </a>
+        </div>
       </div>
-      <h1 class="heading-2">Esta ruta no existe en sabaserver.</h1>
-      <p class="body-3 text-ocean-muted">
-        Vuelve a la portada para ver el perfil, currículum y aplicaciones de Adrián Sabater Perales.
+    </nav>
+  </header>
+
+  <main class="subpage-main">
+    <section class="subpage-slab subpage-slab-periwinkle" aria-labelledby="error-title">
+      <p class="slab-eyebrow">ERROR 404 · SABALAB.ES</p>
+      <h1 id="error-title" class="subpage-title">Esta ruta no existe en sabaserver.</h1>
+      <p class="subpage-copy">
+        Vuelve a la portada para ver el perfil, el currículum y las aplicaciones de Adrián Sabater Perales.
       </p>
-      <div class="subpage-actions">
-        <a href="/" class="btn btn-aero button-md">Volver a la portada</a>
+      <div class="slab-actions">
+        <a href="/" class="pill-btn pill-btn-dark">Volver a la portada</a>
+        <a
+          href="https://github.com/PoliAdrian"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pill-btn pill-btn-dark-outline"
+        >
+          GitHub ↗
+        </a>
         <a
           href="https://www.linkedin.com/in/adrian-sabater-perales"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-glass button-md"
+          class="pill-btn pill-btn-dark-outline"
         >
-          Abrir LinkedIn
+          LinkedIn ↗
         </a>
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="section-shell footer-inner">
+      <span class="footer-brand">sabalab.es · València</span>
+      <nav class="footer-links" aria-label="Enlaces legales y redes">
+        <a href="https://www.linkedin.com/in/adrian-sabater-perales" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        <a href="https://github.com/PoliAdrian" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="/legal.html" class="footer-link">Privacidad y términos</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
