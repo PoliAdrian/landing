@@ -1,159 +1,114 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-mode="human">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adrián Sabater Perales · Inteligencia Artificial · UPV</title>
+  <title>Adrián Sabater · IA aplicada y bare metal | sabalab.es</title>
   <meta
     name="description"
-    content="Adrián Sabater Perales. Estudiante del Grado en Inteligencia Artificial en la ETSINF (UPV), 1º Premio ValènciaHack 2026 y creador de sabalab.es."
+    content="Portfolio e interfaz agéntica de Adrián Sabater Perales (GIAR, ETSINF UPV). Inteligencia artificial aplicada, modelos locales GGUF y servidor propio sabaserver."
   />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#161616" />
-  <link rel="canonical" href="https://sabalab.es/" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
-
-  <!-- Open Graph & Social -->
-  <meta property="og:type" content="profile" />
-  <meta property="og:url" content="https://sabalab.es/" />
-  <meta property="og:title" content="Adrián Sabater Perales · Inteligencia Artificial · UPV" />
-  <meta
-    property="og:description"
-    content="Inteligencia artificial aplicada, modelos locales en CPU y servidor propio en sabalab.es."
-  />
-  <meta property="og:image" content="https://sabalab.es/favicon.svg?v=4" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Adrián Sabater Perales · sabalab.es" />
-  <meta
-    name="twitter:description"
-    content="Inteligencia artificial aplicada, modelos locales y servidor propio en sabalab.es."
-  />
-
-  <!-- Google Fonts: Fraunces + Plus Jakarta Sans -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5" />
+  <link rel="alternate" type="text/plain" title="Contexto para LLMs" href="/llms.txt" />
+  <link rel="agent-manifest" href="/agent.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,0,1,700..900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-
-  <link rel="stylesheet" href="/styles.css?v=4" />
-
-  <!-- Structured Data: Person -->
+  <link rel="stylesheet" href="/styles.css?v=5" />
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Adrián Sabater Perales",
-      "url": "https://sabalab.es/",
-      "sameAs": [
-        "https://www.linkedin.com/in/adrian-sabater-perales",
-        "https://github.com/PoliAdrian"
-      ],
-      "affiliation": {
-        "@type": "CollegeOrUniversity",
-        "name": "Universitat Politècnica de València (ETSINF)"
-      },
-      "knowsAbout": [
-        "Inteligencia Artificial",
-        "Python",
-        "FastAPI",
-        "GGUF",
-        "RISC V",
-        "Docker",
-        "Linux"
-      ]
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Adrián Sabater Perales",
+    "url": "https://sabalab.es",
+    "sameAs": [
+      "https://www.linkedin.com/in/adrian-sabater-perales",
+      "https://github.com/PoliAdrian"
+    ],
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "ETSINF, Universitat Politècnica de València"
     }
+  }
   </script>
 </head>
 <body>
-  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+  <a href="#contenido" class="skip-link">Ir al contenido</a>
 
-  <!-- Navbar flotante transparente -->
-  <header class="site-header">
-    <nav class="floating-nav" aria-label="Navegación principal">
-      <a href="#inicio" class="nav-brand" aria-label="Adrián Sabater, ir al inicio">
-        <span class="nav-brand-text">as<span class="nav-brand-dot" aria-hidden="true">.</span></span>
+  <header class="hud">
+    <div class="hud-inner">
+      <a href="#inicio" class="hud-brand" aria-label="Adrián Sabater · Inicio">
+        <span class="hud-mark">as.</span>
+        <span class="hud-domain">SABALAB.ES</span>
       </a>
 
-      <div class="nav-capsules">
-        <div class="nav-capsule nav-capsule-links">
-          <a href="#inicio" class="nav-link nav-link-desktop" data-nav-section="inicio">Inicio</a>
-          <a href="#cv" class="nav-link" data-nav-section="cv">
-            <span class="nav-label-desktop">Currículum</span>
-            <span class="nav-label-mobile">CV</span>
-          </a>
-          <span class="nav-mobile-sep" aria-hidden="true">·</span>
-          <a href="#proyectos" class="nav-link" data-nav-section="proyectos">Apps</a>
-        </div>
+      <nav class="hud-nav" aria-label="Navegación principal">
+        <a href="#inicio" class="hud-link is-active" data-nav="inicio">Inicio</a>
+        <a href="#cv" class="hud-link" data-nav="cv">Currículum</a>
+        <a href="#proyectos" class="hud-link" data-nav="proyectos">Proyectos</a>
+      </nav>
 
-        <div class="nav-capsule nav-capsule-actions">
-          <a
-            href="https://github.com/PoliAdrian"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="nav-action-link nav-github-desktop"
-          >
-            GitHub
-          </a>
-          <a
-            href="https://www.linkedin.com/in/adrian-sabater-perales"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="nav-cta-pill"
-          >
-            LinkedIn
-          </a>
+      <div class="hud-controls">
+        <div id="modeSwitch" class="mode-switch" role="group" aria-label="Modo de visualización">
+          <button type="button" class="mode-btn is-active" data-mode-btn="human" aria-pressed="true">Humano</button>
+          <button type="button" class="mode-btn" data-mode-btn="agent" aria-pressed="false">Agente</button>
         </div>
+        <button
+          type="button"
+          id="cmdkTrigger"
+          class="cmdk-trigger"
+          data-open-cmdk
+          aria-label="Abrir consola de comandos e inspector"
+          aria-keyshortcuts="Meta+k Control+k"
+        >
+          <span>⌘K</span>
+        </button>
       </div>
-    </nav>
+    </div>
   </header>
 
   <main id="contenido">
-    <!-- ===================================================================
-         SECCIÓN 1: NOMBRE MONUMENTAL + EDITORIAL KINETIC SPLIT & PERIWINKLE SLAB
-         =================================================================== -->
-    <section class="hero-track" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-sticky">
-        <div class="hero-identity">
-          <h1 id="hero-title" class="hero-name-wrap">
-            <span class="hero-chrome" id="heroChrome" aria-hidden="false">
-              <span class="hero-eyebrow">ETSINF · UPV · VALÈNCIA</span>
-              <span class="hero-scroll-hint">Desliza ↓</span>
-            </span>
-            <span class="hero-name-line hero-name-first" id="heroNameFirst">Adrián</span>
-            <span class="hero-name-line hero-name-last" id="heroNameLast">Sabater</span>
-          </h1>
-        </div>
+    <section id="inicio" class="hero">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
 
-        <article class="hero-slab" id="heroSlab" aria-label="Presentación de Adrián Sabater">
-          <div class="hero-slab-inner" id="heroSlabInner">
-            <p class="slab-eyebrow">VALÈNCIA · 39.48° N · 0.34° W</p>
-            <h2 class="slab-title">
-              Inteligencia artificial aplicada, modelos locales y servidor propio.
-            </h2>
+      <div class="hero-fallback" aria-hidden="true">
+        <svg viewBox="0 0 600 600" fill="none">
+          <polygon points="300,60 460,180 420,430 300,540 180,430 140,180" stroke="currentColor" stroke-width="1.5" />
+          <polyline points="140,180 300,260 460,180" stroke="currentColor" stroke-width="1" />
+          <line x1="300" y1="60" x2="300" y2="540" stroke="currentColor" stroke-width="1" />
+          <polygon points="90,460 300,540 510,460 440,340 160,340" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 4" />
+        </svg>
+      </div>
 
-            <ul class="slab-milestones" role="list">
-              <li class="slab-milestone">
-                <span class="slab-milestone-kicker">FORMACIÓN</span>
-                <span class="slab-milestone-value">GIAR · UPV</span>
-              </li>
-              <li class="slab-milestone">
-                <span class="slab-milestone-kicker">RECONOCIMIENTO</span>
-                <span class="slab-milestone-value">1º ValènciaHack 2026</span>
-              </li>
-              <li class="slab-milestone">
-                <span class="slab-milestone-kicker">INFRAESTRUCTURA</span>
-                <span class="slab-milestone-value">sabaserver · 35 W</span>
-              </li>
-            </ul>
+      <div class="hero-telemetry" aria-hidden="true">
+        <span class="tele-tag tele-1" data-parallax-depth="12">LAT 39.48° N · 0.34° W</span>
+        <span class="tele-tag tele-2" data-parallax-depth="18">SABASERVER · 35 W</span>
+        <span class="tele-tag tele-3" data-parallax-depth="10">GGUF · JSON &lt; 1 S</span>
+        <span class="tele-tag tele-4" data-parallax-depth="15">INDEX 190.000</span>
+        <span class="tele-tag tele-5" data-parallax-depth="14">TESTS 160 / 160</span>
+        <span class="tele-tag tele-6" data-parallax-depth="9">WEBGL2 · ES 3.0</span>
+      </div>
 
-            <div class="slab-actions">
+      <div class="container hero-shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-meta-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="heroModeBadge" class="mono micro-label">MODO HUMANO · ESCULTURA GLACIAL</span>
+            </div>
+            <p class="mono micro-label muted">VALÈNCIA · GIAR ETSINF UPV</p>
+            <h1 class="hero-title">Adrián Sabater</h1>
+            <p class="hero-subtitle">IA aplicada, modelos locales en CPU y bare metal en sabaserver.</p>
+
+            <div class="hero-actions">
               <a
                 href="https://www.linkedin.com/in/adrian-sabater-perales"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="pill-btn pill-btn-dark"
+                class="btn btn-primary"
               >
                 LinkedIn ↗
               </a>
@@ -161,29 +116,84 @@
                 href="https://github.com/PoliAdrian"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="pill-btn pill-btn-dark-outline"
+                class="btn btn-secondary"
               >
                 GitHub ↗
               </a>
-              <a href="#proyectos" class="pill-btn pill-btn-dark-outline">
-                Ver apps ↓
-              </a>
+              <button type="button" id="openCmdkHero" class="btn btn-ghost" data-open-cmdk>
+                Consola ⌘K
+              </button>
+            </div>
+
+            <div class="hero-bottom-cue">
+              <a href="#proyectos" class="mono inline-jump">ESPECÍMENES 01 · 07 ↓</a>
             </div>
           </div>
-        </article>
+        </div>
+
+        <aside id="agentPanel" class="agent-panel" aria-label="Protocolo agéntico WebMCP y llms.txt">
+          <div class="agent-panel-head">
+            <div>
+              <p class="mono micro-label accent">CAPA SEMÁNTICA · WEBMCP + LLMS.TXT</p>
+              <p id="webmcpRuntimeStatus" class="mono micro-label muted">WEBMCP CLIENTE · 6 TOOLS LISTAS</p>
+            </div>
+            <div class="agent-panel-actions">
+              <button type="button" id="copyLlmsBtn" class="btn btn-primary btn-sm">Copiar contexto LLM</button>
+              <button type="button" id="toggleLlmsBtn" class="btn btn-secondary btn-sm" aria-expanded="false">
+                Previsualizar /llms.txt
+              </button>
+              <a href="/llms.txt" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">/llms.txt ↗</a>
+              <a href="/agent.json" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">/agent.json ↗</a>
+            </div>
+          </div>
+          <p id="copyLlmsStatus" class="mono micro-status" aria-live="polite"></p>
+
+          <div class="agent-workbench">
+            <div class="agent-tools-col">
+              <p class="mono micro-label muted">INVOCAR HERRAMIENTAS EN VIVO</p>
+              <div class="tool-grid">
+                <button type="button" class="tool-chip" data-run-tool="filter_projects" data-tool-args='{"category":"ia"}'>
+                  filter_projects("ia")
+                </button>
+                <button type="button" class="tool-chip" data-run-tool="inspect_project" data-tool-args='{"id":"calado"}'>
+                  inspect_project("calado")
+                </button>
+                <button type="button" class="tool-chip" data-run-tool="inspect_project" data-tool-args='{"id":"finetunekit"}'>
+                  inspect_project("finetunekit")
+                </button>
+                <button type="button" class="tool-chip" data-run-tool="focus_section" data-tool-args='{"section":"cv"}'>
+                  focus_section("cv")
+                </button>
+                <button type="button" class="tool-chip" data-run-tool="get_profile_cv" data-tool-args="{}">
+                  get_profile_cv()
+                </button>
+                <button type="button" class="tool-chip" data-run-tool="set_view_mode" data-tool-args='{"mode":"human"}'>
+                  set_view_mode("human")
+                </button>
+              </div>
+              <pre id="llmsPreview" class="code-box" hidden></pre>
+            </div>
+
+            <div class="agent-out-col">
+              <p class="mono micro-label muted">PAYLOAD DE SALIDA EN VIVO</p>
+              <pre id="agentInspectorOut" class="code-box">{
+  "status": "agent_mode_ready",
+  "endpoints": ["/llms.txt", "/agent.json", "/projects.json"],
+  "tools": 6
+}</pre>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- ===================================================================
-         SECCIÓN 2: CV EDITORIAL COMPACTO Y REDES
-         =================================================================== -->
-    <section class="cv-section" id="cv" aria-labelledby="cv-title">
-      <div class="section-shell cv-grid">
-        <aside class="cv-aside">
-          <p class="section-eyebrow">02 · TRAYECTORIA</p>
-          <h2 id="cv-title" class="section-title">Currículum</h2>
+    <section id="cv" class="section-band">
+      <div class="container cv-layout">
+        <div class="cv-aside">
+          <p class="mono micro-label muted">02 · TRAYECTORIA</p>
+          <h2 class="section-title">Currículum</h2>
           <p class="cv-bio">
-            Estudiante de Inteligencia Artificial en ETSINF (UPV). Diseño software rápido, modelos locales en CPU y sistemas reales en bare metal.
+            Estudiante de Inteligencia Artificial en ETSINF (UPV). Desarrollo modelos locales en CPU y sistemas reales sobre bare metal.
           </p>
 
           <div class="cv-actions">
@@ -191,7 +201,7 @@
               href="https://www.linkedin.com/in/adrian-sabater-perales"
               target="_blank"
               rel="noopener noreferrer"
-              class="pill-btn pill-btn-light"
+              class="btn btn-primary"
             >
               LinkedIn ↗
             </a>
@@ -199,156 +209,149 @@
               href="https://github.com/PoliAdrian"
               target="_blank"
               rel="noopener noreferrer"
-              class="pill-btn pill-btn-outline"
+              class="btn btn-secondary"
             >
               GitHub ↗
             </a>
-            <button
-              type="button"
-              class="pill-btn pill-btn-outline"
-              id="copyEmailBtn"
-              data-copy="policorreoadri@gmail.com"
-            >
-              Copiar correo
-            </button>
+            <button type="button" id="copyEmailBtn" class="btn btn-ghost">Copiar correo</button>
           </div>
+          <p id="copyEmailStatus" class="mono micro-status" aria-live="polite"></p>
 
-          <p class="copy-feedback" id="copyEmailStatus" role="status" aria-live="polite"></p>
-
-          <ul class="stack-chips" aria-label="Tecnologías principales" role="list">
-            <li class="stack-chip">Python · FastAPI</li>
-            <li class="stack-chip">Gemma · GGUF</li>
-            <li class="stack-chip">TypeScript · React</li>
-            <li class="stack-chip">Docker · Linux</li>
-            <li class="stack-chip">PostgreSQL</li>
-            <li class="stack-chip">RISC V</li>
+          <ul class="stack-specs" aria-label="Tecnologías principales">
+            <li>Python · FastAPI</li>
+            <li>Gemma · GGUF</li>
+            <li>TypeScript · React</li>
+            <li>Docker · Linux</li>
+            <li>PostgreSQL</li>
+            <li>RISC V</li>
           </ul>
-        </aside>
-
-        <div class="cv-ledger" role="list" aria-label="Hitos de trayectoria">
-          <div class="cv-row" role="listitem">
-            <span class="cv-period">2026 / 27</span>
-            <div class="cv-detail">
-              <h3 class="cv-item-title">Grado en Inteligencia Artificial (GIAR)</h3>
-              <p class="cv-item-meta">ETSINF, Universitat Politècnica de València</p>
-            </div>
-          </div>
-
-          <div class="cv-row" role="listitem">
-            <span class="cv-period">2026</span>
-            <div class="cv-detail">
-              <h3 class="cv-item-title">1º Premio · ValènciaHack</h3>
-              <p class="cv-item-meta">Reto Ciudadanía · equipo Myazo</p>
-            </div>
-          </div>
-
-          <div class="cv-row" role="listitem">
-            <span class="cv-period">NOV 2026</span>
-            <div class="cv-detail">
-              <h3 class="cv-item-title">Junction 2026 · Espoo, Finlandia</h3>
-              <p class="cv-item-meta">Calado · Grafo de Cala y Gemini</p>
-            </div>
-          </div>
-
-          <div class="cv-row" role="listitem">
-            <span class="cv-period">2026</span>
-            <div class="cv-detail">
-              <h3 class="cv-item-title">CDTM Valencia × NTT DATA</h3>
-              <p class="cv-item-meta">Talent Match · Matching sobre 190.000 perfiles</p>
-            </div>
-          </div>
-
-          <div class="cv-row" role="listitem">
-            <span class="cv-period">2026</span>
-            <div class="cv-detail">
-              <h3 class="cv-item-title">Hackathon UPV · Reto Sherpas</h3>
-              <p class="cv-item-meta">Python 3 estándar y 160 tests</p>
-            </div>
-          </div>
-
-          <div class="cv-row" role="listitem">
-            <span class="cv-period">OPEN SOURCE</span>
-            <div class="cv-detail">
-              <h3 class="cv-item-title">Finetune Kit</h3>
-              <p class="cv-item-meta">Gemma 270M a 4B en GGUF con salida JSON local</p>
-            </div>
-          </div>
-
-          <div class="cv-row" role="listitem">
-            <span class="cv-period">LAB</span>
-            <div class="cv-detail">
-              <h3 class="cv-item-title">sabaserver (HPE ML30 Gen9)</h3>
-              <p class="cv-item-meta">Debian 13 · 8 GB ECC · Coolify · ~35 W solar ready</p>
-            </div>
-          </div>
         </div>
+
+        <ol class="cv-ledger">
+          <li class="cv-row">
+            <span class="mono cv-period">2026 / 27</span>
+            <div class="cv-detail">
+              <h3>Grado en Inteligencia Artificial (GIAR)</h3>
+              <p>ETSINF, Universitat Politècnica de València</p>
+            </div>
+            <span class="mono cv-entity">edu.upv.giar</span>
+          </li>
+          <li class="cv-row">
+            <span class="mono cv-period">2026</span>
+            <div class="cv-detail">
+              <h3>1º Premio · ValènciaHack</h3>
+              <p>Reto Ciudadanía · equipo Myazo</p>
+            </div>
+            <span class="mono cv-entity">award.valenciahack</span>
+          </li>
+          <li class="cv-row">
+            <span class="mono cv-period">NOV 2026</span>
+            <div class="cv-detail">
+              <h3>Junction 2026 · Espoo, Finlandia</h3>
+              <p>Calado · Grafo de Cala y Gemini</p>
+            </div>
+            <span class="mono cv-entity">event.junction</span>
+          </li>
+          <li class="cv-row">
+            <span class="mono cv-period">2026</span>
+            <div class="cv-detail">
+              <h3>CDTM Valencia × NTT DATA</h3>
+              <p>Talent Match · Matching sobre 190.000 perfiles</p>
+            </div>
+            <span class="mono cv-entity">hack.cdtm_ntt</span>
+          </li>
+          <li class="cv-row">
+            <span class="mono cv-period">2026</span>
+            <div class="cv-detail">
+              <h3>Hackathon UPV · Reto Sherpas</h3>
+              <p>Python 3 estándar y 160 tests verificados</p>
+            </div>
+            <span class="mono cv-entity">hack.upv_sherpas</span>
+          </li>
+          <li class="cv-row">
+            <span class="mono cv-period">OPEN SOURCE</span>
+            <div class="cv-detail">
+              <h3>Finetune Kit</h3>
+              <p>Gemma 270M a 4B en GGUF con salida JSON local</p>
+            </div>
+            <span class="mono cv-entity">oss.finetune_kit</span>
+          </li>
+          <li class="cv-row">
+            <span class="mono cv-period">LAB</span>
+            <div class="cv-detail">
+              <h3>sabaserver (HPE ML30 Gen9)</h3>
+              <p>Debian 13 · 8 GB ECC · Coolify · ~35 W solar ready</p>
+            </div>
+            <span class="mono cv-entity">infra.sabaserver</span>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- ===================================================================
-         SECCIÓN 3: TARJETAS MODULARES + RULO 3D + CONTADOR RODILLO
-         =================================================================== -->
-    <section class="projects-section" id="proyectos" aria-labelledby="projects-title">
-      <div class="section-shell">
-        <header class="projects-header">
-          <div class="projects-heading-group">
-            <p class="section-eyebrow">03 · APLICACIONES</p>
-            <h2 id="projects-title" class="section-title">Proyectos</h2>
+    <section id="proyectos" class="section-band">
+      <div class="container">
+        <div class="projects-head">
+          <div class="projects-title-wrap">
+            <p class="mono micro-label muted">03 · ESPECÍMENES</p>
+            <h2 class="section-title">Proyectos</h2>
           </div>
 
           <div class="projects-controls">
-            <div class="filter-bar" id="filterBar" role="group" aria-label="Filtrar proyectos por categoría">
+            <div id="filterBar" class="filter-bar" role="group" aria-label="Filtrar proyectos">
               <button type="button" class="filter-link is-active" data-filter="all" aria-pressed="true">Todos</button>
               <button type="button" class="filter-link" data-filter="hackathon" aria-pressed="false">Hackathons</button>
               <button type="button" class="filter-link" data-filter="ia" aria-pressed="false">IA</button>
               <button type="button" class="filter-link" data-filter="producto" aria-pressed="false">Producto</button>
             </div>
-
-            <div class="roller-counter" id="rollerCounter" aria-live="polite" aria-label="Índice de proyecto visible">
-              <span class="sr-only" id="rollerA11yLabel">01 / 07</span>
-              <span class="roller-pair" aria-hidden="true">
-                <span class="roller-window">
-                  <span class="roller-track" data-slot="num-tens"></span>
-                </span>
-                <span class="roller-window">
-                  <span class="roller-track" data-slot="num-units"></span>
-                </span>
-              </span>
-              <span class="roller-sep" aria-hidden="true">/</span>
-              <span class="roller-pair roller-pair-total" aria-hidden="true">
-                <span class="roller-window">
-                  <span class="roller-track" data-slot="den-tens"></span>
-                </span>
-                <span class="roller-window">
-                  <span class="roller-track" data-slot="den-units"></span>
-                </span>
-              </span>
-            </div>
+            <p id="specimenCount" class="mono micro-label specimen-counter">07 / 07 ESPECÍMENES</p>
           </div>
-        </header>
+        </div>
 
-        <div class="projects-list" id="projectsList" aria-busy="true"></div>
-        <noscript>
-          <p class="projects-fallback-msg">
-            Activa JavaScript para explorar el catálogo interactivo o visita
-            <a href="https://github.com/PoliAdrian" target="_blank" rel="noopener noreferrer">GitHub</a>.
-          </p>
-        </noscript>
+        <div id="specimenList" class="specimen-list">
+          <div class="specimen-skeleton" aria-hidden="true"></div>
+          <div class="specimen-skeleton" aria-hidden="true"></div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="section-shell footer-inner">
-      <span class="footer-brand">sabalab.es · València</span>
-      <nav class="footer-links" aria-label="Enlaces legales y redes">
-        <a href="https://www.linkedin.com/in/adrian-sabater-perales" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
-        <a href="https://github.com/PoliAdrian" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
-        <a href="/legal.html" class="footer-link">Privacidad y términos</a>
+    <div class="container footer-inner">
+      <p class="mono footer-brand">sabalab.es · València</p>
+      <nav class="footer-links" aria-label="Enlaces legales y de máquina">
+        <a href="https://www.linkedin.com/in/adrian-sabater-perales" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/PoliAdrian" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/llms.txt" target="_blank" rel="noopener noreferrer">/llms.txt</a>
+        <a href="/agent.json" target="_blank" rel="noopener noreferrer">/agent.json</a>
+        <a href="/legal.html">Privacidad y términos</a>
       </nav>
     </div>
   </footer>
 
-  <script src="/app.js?v=4" defer></script>
+  <div id="cmdkBackdrop" class="cmdk-backdrop" hidden>
+    <div id="cmdkDialog" class="cmdk-dialog" role="dialog" aria-modal="true" aria-labelledby="cmdkTitle">
+      <div class="cmdk-head">
+        <span id="cmdkTitle" class="mono micro-label muted">CONSOLA WEBMCP · SABALAB.ES</span>
+        <button type="button" id="cmdkClose" class="mono cmdk-close" aria-label="Cerrar paleta">ESC</button>
+      </div>
+      <label for="cmdkInput" class="sr-only">Escribe un comando o nombre de proyecto</label>
+      <input
+        id="cmdkInput"
+        class="cmdk-input"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Buscar proyecto, activar modo agente, filtrar IA o copiar /llms.txt..."
+      />
+      <ul id="cmdkList" class="cmdk-list" role="listbox" aria-label="Comandos disponibles"></ul>
+      <div class="cmdk-foot">
+        <span id="cmdkTrace" class="mono micro-label">Listo · usa ↑ ↓ y Enter</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/monolith.js?v=5"></script>
+  <script src="/agent.js?v=5"></script>
+  <script src="/app.js?v=5"></script>
 </body>
 </html>

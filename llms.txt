@@ -1,0 +1,40 @@
+# Adrián Sabater Perales
+
+> Estudiante de Inteligencia Artificial (GIAR) en ETSINF, Universitat Politècnica de València (2026/27). Diseño sistemas de IA aplicada, modelos locales en CPU y aplicaciones web completas en bare metal sobre `sabaserver`.
+
+- Ubicación: València, España (`39.48° N · 0.34° W`)
+- Sitio principal: https://sabalab.es
+- Manifiesto agéntico: https://sabalab.es/agent.json
+- Catálogo modular JSON: https://sabalab.es/projects.json
+- LinkedIn: https://www.linkedin.com/in/adrian-sabater-perales
+- GitHub: https://github.com/PoliAdrian
+- Correo: policorreoadri@gmail.com
+
+## Trayectoria e hitos verificados
+
+- **2026 / 27 — Grado en Inteligencia Artificial (GIAR)**: ETSINF, Universitat Politècnica de València. Fundamentos en aprendizaje automático, arquitectura de computadores (RISC-V y Roofline), estructuras de datos y bases de datos.
+- **2026 — 1º Premio · ValènciaHack**: Reto Ciudadanía en ETSINF (Sigma Data Club UPV) con el equipo Myazo, logrando clasificación directa para Junction en Finlandia.
+- **Nov 2026 — Junction 2026 (Espoo, Finlandia)**: Desarrollo de *Calado* junto al equipo combinando el grafo de conocimiento de Cala, Google Gemini, Aiven y Expo/React.
+- **2026 — CDTM Valencia × NTT DATA Hackathon**: Desarrollo de *Talent Match (Hidden Gems)*, motor de recomendación explicable sobre 190.000 perfiles sintéticos con evidencia trazable y esquema UML.
+- **2026 — Hackathon UPV · Reto Sherpas**: *Sherpa Basecamp*, plataforma de salud financiera escrita en Python 3 estándar sin dependencias externas con 160 tests verificados y alertas en Telegram.
+- **Open Source — Finetune Kit**: Kit reproducible para entrenar, cuantizar y servir modelos Gemma compactos (270M a 4B) a formato GGUF en CPU local con salida JSON estructurada por debajo de 1 segundo.
+- **Infraestructura propia — `sabaserver`**: Servidor bare metal HPE ProLiant ML30 Gen9 (Intel Xeon E3 1220 v5, 8 GB DDR4 ECC) ejecutando Debian 13, Docker, Coolify, Cloudflare Tunnel, Zero Trust y Tailscale con ~35 W en reposo y soporte solar mediante `rtcwake`.
+
+## Aplicaciones y proyectos (`/projects.json`)
+
+- **01 · Calado** (`hackathon`, 2026): Marketplace para eventos y recomendación de inversores en Slush con el grafo verificado de Cala y Gemini. Stack: Expo · React · Grafo Cala · Gemini. Live: https://calado.sabalab.es | Repo: https://github.com/BauDahn/junction
+- **02 · Talent Match** (`ia`, 2026): Motor de matching explicable sobre 190.000 perfiles con evidencia trazable, pros, contras y esquema UML. Stack: FastAPI · Gemini · RAG · Matching. Live: https://talentmatch.sabalab.es | Repo: https://github.com/BauDahn/cdtm-valencia-nttdata
+- **03 · Sherpa Basecamp** (`hackathon`, 2026): Línea de vida financiera con mapa de salud, patrimonio neto y alertas en Telegram sobre Python puro. Stack: Python 3 estándar · 160 tests · Telegram. Live: https://sherpas.sabalab.es | Repo: https://github.com/PoliAdrian/Sherpas-MaximosLocales
+- **04 · Mercat Conect** (`producto`, 2026): Rescate de excedentes frescos en mercados municipales de València con puntos, búsqueda y filtros por puesto. Stack: TypeScript · React · PostgreSQL · API. Live: https://mercatconect.sabalab.es | Repo: https://github.com/BauDahn/Mercat-Conect
+- **05 · Pitline** (`producto`, 2026): Gestión operativa de talleres mecánicos con seguimiento de órdenes, chatbot y avisos automáticos por Telegram. Stack: FastAPI · TypeScript · n8n · Telegram. Live: https://pitline.sabalab.es | Repo: https://github.com/PoliAdrian/Pitline
+- **06 · Finetune Kit** (`ia`, 2026): Flujo reproducible para entrenar, evaluar y servir modelos Gemma cuantizados en local con salida JSON estructurada. Stack: Gemma 270M a 4B · GGUF · JSON <1 s. Repo: https://github.com/PoliAdrian/finetune-kit
+- **07 · ValenBisi** (`ia`, 2026): Predicción de disponibilidad de bicicletas en estaciones de València mediante series temporales y API rápida. Stack: FastAPI · Prophet · React. Live: https://valenbisi.sabalab.es | Repo: https://github.com/Gabriel-Borras/valenba
+
+## Herramientas WebMCP registradas en cliente (`navigator.modelContext` / `window.sabalabAgent`)
+
+1. `set_view_mode({ mode: "human" | "agent" })` — Cambia físicamente entre el modo visual glacial y la interfaz agéntica con malla wireframe, capa semántica y schemas.
+2. `filter_projects({ category: "all" | "hackathon" | "ia" | "producto" })` — Filtra en vivo las fichas de proyectos y enfoca la sección `#proyectos`.
+3. `inspect_project({ id: string })` — Navega hasta un proyecto específico por su ID (`calado`, `talentmatch`, `sherpas`, `mercatconect`, `pitline`, `finetunekit`, `valenbisi`), abre su JSON y devuelve su ficha completa.
+4. `focus_section({ section: "inicio" | "cv" | "proyectos" })` — Desplaza y resalta la sección principal solicitada.
+5. `get_profile_cv()` — Devuelve el objeto JSON estructurado con la formación, premios, capacidades técnicas y especificaciones verificadas de Adrián.
+6. `copy_llm_context()` — Copia al portapapeles este documento `/llms.txt` listo para pegar en cualquier modelo o agente.

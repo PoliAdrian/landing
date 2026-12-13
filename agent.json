@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "site": {
+    "name": "sabalab.es",
+    "url": "https://sabalab.es",
+    "language": "es-ES",
+    "transport": "webmcp-client-v1"
+  },
+  "owner": {
+    "name": "Adrián Sabater Perales",
+    "role": "Estudiante de Ingeniería en Inteligencia Artificial (GIAR · ETSINF UPV)",
+    "location": "València, España",
+    "coordinates": "39.48 N, 0.34 W",
+    "linkedin": "https://www.linkedin.com/in/adrian-sabater-perales",
+    "github": "https://github.com/PoliAdrian",
+    "email": "policorreoadri@gmail.com",
+    "infrastructure": {
+      "host": "sabaserver",
+      "hardware": "HPE ProLiant ML30 Gen9 · Intel Xeon E3 1220 v5 · 8 GB DDR4 ECC",
+      "stack": ["Debian 13", "Docker", "Coolify", "Cloudflare Tunnel", "Zero Trust", "Tailscale"],
+      "idle_power_watts": 35
+    }
+  },
+  "endpoints": {
+    "llms_txt": "/llms.txt",
+    "projects": "/projects.json",
+    "agent_manifest": "/agent.json",
+    "well_known_agent": "/.well-known/agent.json"
+  },
+  "tools": [
+    {
+      "name": "set_view_mode",
+      "description": "Alterna la interfaz y la escultura 3D WebGL2 entre el modo visual glacial (human) y el modo semántico wireframe con inspector de herramientas (agent).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": ["human", "agent"],
+            "description": "Modo de representación deseado."
+          }
+        },
+        "required": ["mode"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "filter_projects",
+      "description": "Filtra en vivo el catálogo modular de proyectos por categoría y desplaza la vista hasta el listado técnico.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": ["all", "hackathon", "ia", "producto"],
+            "description": "Categoría exacta de projects.json."
+          }
+        },
+        "required": ["category"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "inspect_project",
+      "description": "Enfoca una ficha de proyecto concreta por ID, despliega su payload JSON y devuelve sus metadatos verificados.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": ["calado", "talentmatch", "sherpas", "mercatconect", "pitline", "finetunekit", "valenbisi"],
+            "description": "Identificador único del proyecto."
+          }
+        },
+        "required": ["id"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "focus_section",
+      "description": "Desplaza suavemente la página a una de las tres secciones principales y activa un pulso visual de enfoque.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string",
+            "enum": ["inicio", "cv", "proyectos"],
+            "description": "Sección de destino."
+          }
+        },
+        "required": ["section"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_profile_cv",
+      "description": "Devuelve el currículum estructurado y verificado de Adrián Sabater Perales (formación GIAR UPV, hackathons, open source y sabaserver).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "copy_llm_context",
+      "description": "Copia al portapapeles el documento /llms.txt en Markdown limpio para inyectarlo en cualquier LLM o flujo agéntico.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ]
+}
