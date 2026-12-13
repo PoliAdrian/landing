@@ -17,8 +17,19 @@
   const heroChromeEl = document.getElementById('heroChrome');
   const heroFirstEl = document.getElementById('heroNameFirst');
   const heroLastEl = document.getElementById('heroNameLast');
+  const heroPortalEl = document.getElementById('heroPortal');
+  const portalKickerEl = heroPortalEl ? heroPortalEl.querySelector('.portal-kicker') : null;
+  const portalLines = Array.from(document.querySelectorAll('[data-portal-line]'));
+  const heroDeckEl = document.getElementById('heroDeck');
+  const awardCard1El = document.getElementById('awardCard1');
+  const awardCard2El = document.getElementById('awardCard2');
+  const awardCard3El = document.getElementById('awardCard3');
   const heroSlabEl = document.getElementById('heroSlab');
   const heroSlabInnerEl = document.getElementById('heroSlabInner');
+  const progressHudEl = document.getElementById('heroProgressHud');
+  const progressChapterEl = document.getElementById('heroProgressChapter');
+  const progressFillEl = document.getElementById('heroProgressFill');
+  const progressPctEl = document.getElementById('heroProgressPct');
 
   const cvSectionEl = document.getElementById('cv');
   const projectsSectionEl = document.getElementById('proyectos');
@@ -46,10 +57,13 @@
   let isMobileHero = vw < 768;
   let isMobileCard = vw < 900;
 
-  let heroMetrics = { top: 0, span: 1, startY: 500 };
+  let heroMetrics = { top: 0, span: 1 };
   let sectionTops = { inicio: 0, cv: 0, proyectos: 0 };
   let activeNavSection = '';
-  let slabInteractive = false;
+  let activeHeroLayer = '';
+  let lastProgressChapter = '';
+  let lastProgressPct = '';
+  let lastHudInverted = null;
 
   let allProjects = [];
   let activeCategory = 'all';
@@ -120,29 +134,39 @@
     }
   }
 
+  function phase(p, start, end) {
+    return clamp((p - start) / (end - start), 0, 1);
+  }
+
+  function smoothstep(t) {
+    return t * t * (3 - 2 * t);
+  }
+
+  function easeOut3(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function setHeroInteractiveLayer(layer) {
+    if (activeHeroLayer === layer) return;
+    activeHeroLayer = layer;
+    if (awardCard1El) awardCard1El.classList.toggle('is-interactive', layer === 'card1');
+    if (awardCard2El) awardCard2El.classList.toggle('is-interactive', layer === 'card2');
+    if (awardCard3El) awardCard3El.classList.toggle('is-interactive', layer === 'card3');
+    if (heroSlabEl) heroSlabEl.classList.toggle('is-interactive', layer === 'slab');
+  }
+
   function clearHeroInlineStyles() {
-    if (heroChromeEl) {
-      heroChromeEl.style.transform = '';
-      heroChromeEl.style.opacity = '';
-    }
-    if (heroFirstEl) {
-      heroFirstEl.style.transform = '';
-      heroFirstEl.style.opacity = '';
-    }
-    if (heroLastEl) {
-      heroLastEl.style.transform = '';
-      heroLastEl.style.opacity = '';
-    }
-    if (heroSlabEl) {
-      heroSlabEl.style.transform = '';
-      heroSlabEl.style.clipPath = '';
-      heroSlabEl.classList.add('is-interactive');
-      slabInteractive = true;
-    }
-    if (heroSlabInnerEl) {
-      heroSlabInnerEl.style.transform = '';
-      heroSlabInnerEl.style.opacity = '';
-    }
+    [heroChromeEl, heroFirstEl, heroLastEl, heroPortalEl, portalKickerEl, heroDeckEl, awardCard1El, awardCard2El, awardCard3El, heroSlabEl, heroSlabInnerEl, progressHudEl, progressFillEl, ...portalLines].forEach((el) => {
+      if (!el) return;
+      el.style.transform = '';
+      el.style.opacity = '';
+      el.style.clipPath = '';
+    });
+    activeHeroLayer = 'all';
+    if (awardCard1El) awardCard1El.classList.add('is-interactive');
+    if (awardCard2El) awardCard2El.classList.add('is-interactive');
+    if (awardCard3El) awardCard3El.classList.add('is-interactive');
+    if (heroSlabEl) heroSlabEl.classList.add('is-interactive');
   }
 
   function clearCardInlineStyles() {
@@ -162,22 +186,10 @@
     isMobileHero = vw < 768;
     isMobileCard = vw < 900;
 
-    if (heroTrackEl && heroStickyEl && heroSlabEl) {
+    if (heroTrackEl && heroStickyEl) {
       const heroRect = heroTrackEl.getBoundingClientRect();
       heroMetrics.top = heroRect.top + scrollY;
       heroMetrics.span = Math.max(1, heroTrackEl.offsetHeight - vh);
-
-      if (!reducedMotion) {
-        const prevTransform = heroSlabEl.style.transform;
-        heroSlabEl.style.transform = 'none';
-        const stickyRect = heroStickyEl.getBoundingClientRect();
-        const slabRect = heroSlabEl.getBoundingClientRect();
-        heroSlabEl.style.transform = prevTransform;
-
-        const slabRestTop = slabRect.top - stickyRect.top;
-        const peek = isMobileHero ? 68 : 86;
-        heroMetrics.startY = Math.max(0, vh - peek - slabRestTop);
-      }
     }
 
     if (heroTrackEl) {
@@ -220,6 +232,41 @@
     });
   }
 
+  function renderDeckCard(el, p, enterStart, enterEnd, entryRot, push1Start, push1End, push1Rot, push2Start, push2End) {
+    if (!el) return;
+    if (p <= enterStart) {
+      el.style.transform = `translate3d(0, 106vh, 0) scale3d(0.95, 0.95, 1) rotateZ(${entryRot.toFixed(2)}deg)`;
+      el.style.opacity = '0';
+      return;
+    }
+
+    const tIn = easeOut3(phase(p, enterStart, enterEnd));
+    let yVh = 106 * (1 - tIn);
+    let rot = entryRot * (1 - tIn);
+    let scale = 0.95 + 0.05 * tIn;
+    let op = clamp(tIn * 2.6, 0, 1);
+
+    if (push1Start !== null) {
+      const p1 = smoothstep(phase(p, push1Start, push1End));
+      yVh -= 2.2 * p1;
+      scale -= 0.065 * p1;
+      rot += push1Rot * p1;
+      op *= 1 - 0.42 * p1;
+    }
+
+    if (push2Start !== null) {
+      const p2 = smoothstep(phase(p, push2Start, push2End));
+      yVh -= 2.0 * p2;
+      scale -= 0.06 * p2;
+      rot += -0.8 * p2;
+      op *= 1 - 0.56 * p2;
+    }
+
+    const sStr = scale.toFixed(4);
+    el.style.transform = `translate3d(0, ${yVh.toFixed(2)}vh, 0) scale3d(${sStr}, ${sStr}, 1) rotateZ(${rot.toFixed(3)}deg)`;
+    el.style.opacity = op.toFixed(4);
+  }
+
   function updateHero(scrollY) {
     if (!heroTrackEl || !heroSlabEl || !heroSlabInnerEl) return;
     if (reducedMotion) {
@@ -229,48 +276,126 @@
 
     const p = clamp((scrollY - heroMetrics.top) / heroMetrics.span, 0, 1);
 
+    // Act 1A: Monumental Name Zoom-Through
     if (heroChromeEl) {
-      const tChrome = clamp(p / 0.25, 0, 1);
-      const eChrome = 1 - (1 - tChrome) * (1 - tChrome);
+      const eChrome = easeOut3(phase(p, 0, 0.10));
       heroChromeEl.style.opacity = (1 - eChrome).toFixed(4);
-      heroChromeEl.style.transform = `translate3d(0, ${(-14 * eChrome).toFixed(2)}px, 0)`;
+      heroChromeEl.style.transform = `translate3d(0, ${(-18 * eChrome).toFixed(2)}px, 0)`;
     }
 
     if (heroFirstEl && heroLastEl) {
-      const tName = clamp(p / 0.58, 0, 1);
-      const eName = 1 - Math.pow(1 - tName, 2.2);
-      const nameScale = 1 + 0.07 * eName;
-      const nameOpacity = 1 - 0.94 * eName;
-      const xShift = 14 * eName;
-      const yShift = -3 * eName;
+      const eZoom = Math.pow(phase(p, 0, 0.22), 1.35);
+      const nameScale = 1 + 2.2 * eZoom;
+      const nameFade = smoothstep(phase(p, 0.08, 0.22));
+      const nameOpacity = 1 - nameFade;
+      const xShift = 18 * eZoom;
+      const yShift = 20 * eZoom;
       const scaleStr = nameScale.toFixed(4);
       const opStr = nameOpacity.toFixed(4);
 
-      heroFirstEl.style.transform = `translate3d(${(-xShift).toFixed(3)}vw, ${yShift.toFixed(3)}vh, 0) scale3d(${scaleStr}, ${scaleStr}, 1)`;
+      heroFirstEl.style.transform = `translate3d(${(-xShift).toFixed(3)}vw, ${(-yShift).toFixed(3)}vh, 0) scale3d(${scaleStr}, ${scaleStr}, 1)`;
       heroLastEl.style.transform = `translate3d(${xShift.toFixed(3)}vw, ${yShift.toFixed(3)}vh, 0) scale3d(${scaleStr}, ${scaleStr}, 1)`;
       heroFirstEl.style.opacity = opStr;
       heroLastEl.style.opacity = opStr;
     }
 
-    const tSlab = clamp((p - 0.06) / 0.66, 0, 1);
-    const eSlab = tSlab * tSlab * (3 - 2 * tSlab);
-    const slabY = heroMetrics.startY * (1 - eSlab);
-    const slabScale = 0.94 + 0.06 * eSlab;
-    const slabInset = 3 * (1 - eSlab);
-    const slabRadius = isMobileHero ? 24 : 36;
+    // Act 1B: Full-Bleed Periwinkle Portal + Staggered Manifesto
+    if (heroPortalEl) {
+      const eExp = smoothstep(phase(p, 0.02, 0.20));
+      const eRet = smoothstep(phase(p, 0.27, 0.35));
 
-    heroSlabEl.style.transform = `translate3d(0, ${slabY.toFixed(2)}px, 0) scale3d(${slabScale.toFixed(4)}, ${slabScale.toFixed(4)}, 1)`;
-    heroSlabEl.style.clipPath = `inset(0% ${slabInset.toFixed(3)}% 0% ${slabInset.toFixed(3)}% round ${slabRadius}px)`;
+      if (eRet > 0) {
+        const clipV = 4 * eRet;
+        const clipR = (isMobileHero ? 24 : 36) * eRet;
+        const portalScale = (1 - 0.08 * eRet).toFixed(4);
+        heroPortalEl.style.clipPath = `inset(${clipV.toFixed(2)}% ${clipV.toFixed(2)}% ${clipV.toFixed(2)}% ${clipV.toFixed(2)}% round ${clipR.toFixed(1)}px)`;
+        heroPortalEl.style.transform = `scale3d(${portalScale}, ${portalScale}, 1)`;
+        heroPortalEl.style.opacity = (1 - eRet).toFixed(4);
+      } else {
+        const cTop = (89 * (1 - eExp)).toFixed(2);
+        const cSide = (38 * (1 - eExp)).toFixed(2);
+        const cBot = (3 * (1 - eExp)).toFixed(2);
+        const cRad = ((isMobileHero ? 24 : 40) * (1 - eExp)).toFixed(1);
+        heroPortalEl.style.clipPath = `inset(${cTop}% ${cSide}% ${cBot}% ${cSide}% round ${cRad}px)`;
+        heroPortalEl.style.transform = 'translate3d(0, 0, 0) scale3d(1, 1, 1)';
+        heroPortalEl.style.opacity = '1';
+      }
 
-    const tInner = clamp((p - 0.28) / 0.48, 0, 1);
-    const eInner = 1 - Math.pow(1 - tInner, 3);
-    heroSlabInnerEl.style.transform = `translate3d(0, ${(28 * (1 - eInner)).toFixed(2)}px, 0)`;
+      if (portalKickerEl) {
+        const eK = easeOut3(phase(p, 0.10, 0.19));
+        portalKickerEl.style.opacity = eK.toFixed(4);
+        portalKickerEl.style.transform = `translate3d(0, ${(22 * (1 - eK)).toFixed(2)}px, 0)`;
+      }
+
+      portalLines.forEach((line, idx) => {
+        const start = 0.115 + idx * 0.028;
+        const eL = easeOut3(phase(p, start, start + 0.09));
+        line.style.opacity = eL.toFixed(4);
+        line.style.transform = `translate3d(0, ${(34 * (1 - eL)).toFixed(2)}px, 0)`;
+      });
+    }
+
+    // Act 2: Stacked 3D Awards Poster Deck
+    if (heroDeckEl) {
+      const eDeckExit = smoothstep(phase(p, 0.76, 0.84));
+      const deckScale = (1 - 0.10 * eDeckExit).toFixed(4);
+      const deckY = (-18 * eDeckExit).toFixed(2);
+      heroDeckEl.style.transform = `translate3d(0, ${deckY}vh, 0) scale3d(${deckScale}, ${deckScale}, 1)`;
+      heroDeckEl.style.opacity = (1 - eDeckExit).toFixed(4);
+    }
+
+    renderDeckCard(awardCard1El, p, 0.30, 0.40, 2.2, 0.47, 0.57, -1.2, 0.59, 0.69);
+    renderDeckCard(awardCard2El, p, 0.47, 0.57, -2.0, 0.62, 0.70, 1.2, null, null);
+    renderDeckCard(awardCard3El, p, 0.61, 0.70, 1.8, null, null, 0, null, null);
+
+    // Act 3 & 4: Final Periwinkle Synthesis Slab -> Clean Handoff to #cv
+    const eSlabIn = easeOut3(phase(p, 0.77, 0.87));
+    const eHandoff = smoothstep(phase(p, 0.93, 1.00));
+    const slabY = p < 0.77 ? 106 : 106 * (1 - eSlabIn) - 2.5 * eHandoff;
+    const slabScale = 0.94 + 0.06 * eSlabIn - 0.04 * eHandoff;
+    const slabOp = p < 0.77 ? 0 : clamp(eSlabIn * 2.2, 0, 1);
+
+    heroSlabEl.style.transform = `translate3d(0, ${slabY.toFixed(2)}vh, 0) scale3d(${slabScale.toFixed(4)}, ${slabScale.toFixed(4)}, 1)`;
+    heroSlabEl.style.opacity = slabOp.toFixed(4);
+
+    const eInner = easeOut3(phase(p, 0.80, 0.89));
+    heroSlabInnerEl.style.transform = `translate3d(0, ${(24 * (1 - eInner)).toFixed(2)}px, 0)`;
     heroSlabInnerEl.style.opacity = eInner.toFixed(4);
 
-    const shouldBeInteractive = p >= 0.32;
-    if (shouldBeInteractive !== slabInteractive) {
-      slabInteractive = shouldBeInteractive;
-      heroSlabEl.classList.toggle('is-interactive', shouldBeInteractive);
+    let nextLayer = 'none';
+    if (p >= 0.78) nextLayer = 'slab';
+    else if (p >= 0.63) nextLayer = 'card3';
+    else if (p >= 0.49) nextLayer = 'card2';
+    else if (p >= 0.37) nextLayer = 'card1';
+    setHeroInteractiveLayer(nextLayer);
+
+    // Bottom Progress HUD
+    if (progressHudEl) {
+      const chapter =
+        p < 0.14 ? '01 · NOMBRE' : p < 0.31 ? '02 · ENFOQUE' : p < 0.77 ? '03 · PREMIOS' : '04 · SÍNTESIS';
+      if (progressChapterEl && lastProgressChapter !== chapter) {
+        lastProgressChapter = chapter;
+        progressChapterEl.textContent = chapter;
+      }
+
+      const pct = `${pad2(Math.round(p * 100))} %`;
+      if (progressPctEl && lastProgressPct !== pct) {
+        lastProgressPct = pct;
+        progressPctEl.textContent = pct;
+      }
+
+      if (progressFillEl) {
+        progressFillEl.style.transform = `scaleX(${p.toFixed(4)})`;
+      }
+
+      const inverted = p >= 0.195 && p < 0.295;
+      if (lastHudInverted !== inverted) {
+        lastHudInverted = inverted;
+        progressHudEl.classList.toggle('is-inverted', inverted);
+      }
+
+      const hudOp = 1 - smoothstep(phase(p, 0.92, 1.00));
+      progressHudEl.style.opacity = hudOp.toFixed(4);
     }
   }
 
@@ -779,18 +904,25 @@
       });
     }
 
-    if (heroSlabEl) {
-      heroSlabEl.addEventListener('focusin', () => {
+    const heroLayers = [
+      { el: awardCard1El, targetP: 0.43 },
+      { el: awardCard2El, targetP: 0.59 },
+      { el: awardCard3El, targetP: 0.73 },
+      { el: heroSlabEl, targetP: 0.89 },
+    ];
+    heroLayers.forEach(({ el, targetP }) => {
+      if (!el) return;
+      el.addEventListener('focusin', () => {
         if (reducedMotion || !heroTrackEl) return;
         const p = clamp((window.scrollY - heroMetrics.top) / heroMetrics.span, 0, 1);
-        if (p < 0.45) {
+        if (Math.abs(p - targetP) > 0.09) {
           window.scrollTo({
-            top: heroMetrics.top + heroMetrics.span * 0.78,
+            top: heroMetrics.top + heroMetrics.span * targetP,
             behavior: 'smooth',
           });
         }
       });
-    }
+    });
 
     window.addEventListener('scroll', scheduleTick, { passive: true });
     window.addEventListener(

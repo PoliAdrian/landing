@@ -37,7 +37,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="/styles.css?v=4" />
+  <link rel="stylesheet" href="/styles.css?v=5" />
 
   <!-- Structured Data: Person -->
   <script type="application/ld+json">
@@ -111,10 +111,11 @@
 
   <main id="contenido">
     <!-- ===================================================================
-         SECCIÓN 1: NOMBRE MONUMENTAL + EDITORIAL KINETIC SPLIT & PERIWINKLE SLAB
+         SECCIÓN 1: RECORRIDO WOW EN 4 ACTOS (PORTAL + PREMIOS + SÍNTESIS)
          =================================================================== -->
     <section class="hero-track" id="inicio" aria-labelledby="hero-title">
       <div class="hero-sticky">
+        <!-- Acto 1A: Nombre monumental con zoom al scroll -->
         <div class="hero-identity">
           <h1 id="hero-title" class="hero-name-wrap">
             <span class="hero-chrome" id="heroChrome" aria-hidden="false">
@@ -126,21 +127,138 @@
           </h1>
         </div>
 
+        <!-- Acto 1B: Portal Periwinkle a sangre completa + Manifiesto en cascada -->
+        <div class="hero-portal" id="heroPortal" aria-hidden="true">
+          <div class="hero-portal-inner">
+            <p class="portal-kicker">ADRIÁN SABATER · GIAR ETSINF UPV</p>
+            <div class="portal-lines">
+              <span class="portal-line" data-portal-line="0">IA aplicada.</span>
+              <span class="portal-line" data-portal-line="1">Premiado en hackathons.</span>
+              <span class="portal-line" data-portal-line="2">Producto real.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acto 2: Baraja de 3 premios / hitos 2026 apilándose en 3D -->
+        <div class="hero-deck" id="heroDeck">
+          <article
+            class="award-card"
+            id="awardCard1"
+            data-tone="ochre"
+            aria-label="ValènciaHack 2026 y victoria a principios de año"
+          >
+            <div class="award-card-head">
+              <span class="award-eyebrow">01 · PREMIOS EN HACKATHONS · 2026</span>
+              <span class="award-stat">2× 1º</span>
+            </div>
+            <div class="award-card-body">
+              <h2 class="award-title">ValènciaHack 2026 y victoria a principios de año</h2>
+              <p class="award-copy">
+                1º Premio en el Reto Ciudadanía de ValènciaHack (UPV · equipo Myazo) con pase directo a Finlandia, sumado a otro primer puesto en hackathon a inicios de 2026.
+              </p>
+              <div class="award-actions">
+                <a
+                  href="https://www.linkedin.com/in/adrian-sabater-perales/recent-activity/all/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pill-btn pill-btn-dark"
+                  data-linkedin-award-post="true"
+                >
+                  Ver publicación en LinkedIn ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="award-card"
+            id="awardCard2"
+            data-tone="terracotta"
+            aria-label="CDTM Valencia por NTT DATA · Talent Match"
+          >
+            <div class="award-card-head">
+              <span class="award-eyebrow">02 · CDTM VALENCIA × NTT DATA · 2026</span>
+              <span class="award-stat">190.000</span>
+            </div>
+            <div class="award-card-body">
+              <h2 class="award-title">Perfiles con matching explicable en Talent Match</h2>
+              <p class="award-copy">
+                Motor de recomendación interna con grafo de 614 habilidades, evidencia literal por candidato y asignación óptima de equipos.
+              </p>
+              <div class="award-actions">
+                <a
+                  href="https://talentmatch.sabalab.es"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pill-btn pill-btn-light"
+                >
+                  Abrir Talent Match ↗
+                </a>
+                <a
+                  href="https://github.com/BauDahn/cdtm-valencia-nttdata"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pill-btn pill-btn-outline"
+                >
+                  Ver código ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="award-card"
+            id="awardCard3"
+            data-tone="teal"
+            aria-label="Junction 2026 en Espoo, Finlandia · Calado"
+          >
+            <div class="award-card-head">
+              <span class="award-eyebrow">03 · JUNCTION 2026 · ESPOO, FINLANDIA</span>
+              <span class="award-stat award-stat-word">Junction</span>
+            </div>
+            <div class="award-card-body">
+              <h2 class="award-title">Calado · De València al mayor hackathon de Europa</h2>
+              <p class="award-copy">
+                Clasificado tras ganar ValènciaHack. Marketplace de eventos y recomendación de inversores en Slush con el grafo verificado de Cala y Gemini.
+              </p>
+              <div class="award-actions">
+                <a
+                  href="https://calado.sabalab.es"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pill-btn pill-btn-light"
+                >
+                  Abrir Calado ↗
+                </a>
+                <a
+                  href="https://github.com/BauDahn/junction"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pill-btn pill-btn-outline"
+                >
+                  Ver código ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Acto 3 y 4: Síntesis Periwinkle y entrega al Currículum -->
         <article class="hero-slab" id="heroSlab" aria-label="Presentación de Adrián Sabater">
           <div class="hero-slab-inner" id="heroSlabInner">
             <p class="slab-eyebrow">VALÈNCIA · 39.48° N · 0.34° W</p>
             <h2 class="slab-title">
-              Inteligencia artificial aplicada, modelos locales y servidor propio.
+              Inteligencia artificial aplicada, hackathons internacionales y servidor propio.
             </h2>
 
             <ul class="slab-milestones" role="list">
               <li class="slab-milestone">
                 <span class="slab-milestone-kicker">FORMACIÓN</span>
-                <span class="slab-milestone-value">GIAR · UPV</span>
+                <span class="slab-milestone-value">GIAR · ETSINF UPV</span>
               </li>
               <li class="slab-milestone">
-                <span class="slab-milestone-kicker">RECONOCIMIENTO</span>
-                <span class="slab-milestone-value">1º ValènciaHack 2026</span>
+                <span class="slab-milestone-kicker">PALMARÉS 2026</span>
+                <span class="slab-milestone-value">2× 1º Premio · Junction Espoo</span>
               </li>
               <li class="slab-milestone">
                 <span class="slab-milestone-kicker">INFRAESTRUCTURA</span>
@@ -165,12 +283,24 @@
               >
                 GitHub ↗
               </a>
+              <a href="#cv" class="pill-btn pill-btn-dark-outline">
+                Ver currículum ↓
+              </a>
               <a href="#proyectos" class="pill-btn pill-btn-dark-outline">
                 Ver apps ↓
               </a>
             </div>
           </div>
         </article>
+
+        <!-- Barra editorial de progreso del recorrido -->
+        <div class="hero-progress-hud" id="heroProgressHud" aria-hidden="true">
+          <span class="hero-progress-chapter" id="heroProgressChapter">01 · NOMBRE</span>
+          <span class="hero-progress-rail">
+            <span class="hero-progress-fill" id="heroProgressFill"></span>
+          </span>
+          <span class="hero-progress-pct" id="heroProgressPct">00 %</span>
+        </div>
       </div>
     </section>
 
@@ -349,6 +479,6 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=4" defer></script>
+  <script src="/app.js?v=5" defer></script>
 </body>
 </html>
