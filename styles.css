@@ -332,12 +332,12 @@ ol {
 }
 
 /* =========================================================================
-   SECTION 1: HERO KINETIC SPLIT & PERIWINKLE SLAB REVEAL
+   SECTION 1: HERO 4-ACT CINEMATIC PORTAL, AWARDS DECK & SYNTHESIS SLAB
    ========================================================================= */
 
 .hero-track {
   position: relative;
-  height: 215svh;
+  height: 430svh;
 }
 
 .hero-sticky {
@@ -347,13 +347,19 @@ ol {
   overflow: clip;
   display: grid;
   place-items: center;
+  transition: opacity 0.2s ease;
+}
+
+.hero-sticky.is-jumping {
+  opacity: 0;
+  transition: opacity 0.14s ease;
 }
 
 .hero-identity {
   grid-area: 1 / 1;
   z-index: 1;
   pointer-events: none;
-  padding-bottom: 84px;
+  padding-bottom: 40px;
   padding-inline: 24px;
   max-width: 100%;
 }
@@ -402,26 +408,191 @@ ol {
   font-family: var(--font-display);
   font-weight: 900;
   font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 1;
-  font-size: clamp(3.75rem, 11.5vw, 9.25rem);
-  line-height: 0.94;
-  letter-spacing: -0.025em;
+  font-size: clamp(4rem, 12vw, 9.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
   color: var(--ink);
   will-change: transform, opacity;
 }
 
+/* Act 1B: Full-bleed Periwinkle Portal */
+.hero-portal {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-color: var(--tone-periwinkle);
+  color: #161616;
+  display: grid;
+  place-items: center;
+  padding: 96px 48px 96px;
+  clip-path: inset(89% 38% 3% 38% round 40px);
+  pointer-events: none;
+  will-change: transform, clip-path, opacity;
+}
+
+.hero-portal-inner {
+  width: min(var(--shell-max), 100%);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.6vw, 28px);
+}
+
+.portal-kicker {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #161616;
+  will-change: transform, opacity;
+}
+
+.portal-lines {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1vw, 12px);
+}
+
+.portal-line {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 1;
+  font-size: clamp(2rem, 5.1vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #161616;
+  max-width: 26ch;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  will-change: transform, opacity;
+}
+
+/* Act 2: Stacked 3D Awards Poster Deck */
+.hero-deck {
+  grid-area: 1 / 1;
+  z-index: 3;
+  width: min(var(--shell-max), calc(100% - 96px));
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.award-card {
+  grid-area: 1 / 1;
+  width: 100%;
+  border-radius: var(--radius-card);
+  padding: clamp(32px, 4vw, 54px) clamp(28px, 4.8vw, 64px);
+  min-height: clamp(360px, 49svh, 480px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(20px, 3vw, 34px);
+  transform-origin: 50% 42%;
+  transform: translate3d(0, 108vh, 0);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.award-card.is-interactive {
+  pointer-events: auto;
+}
+
+.award-card[data-tone='ochre'] {
+  background-color: var(--tone-ochre);
+  color: #161616;
+}
+
+.award-card[data-tone='terracotta'] {
+  background-color: var(--tone-terracotta);
+  color: #f9f9f9;
+}
+
+.award-card[data-tone='teal'] {
+  background-color: var(--tone-teal);
+  color: #f9f9f9;
+}
+
+.award-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-bottom: clamp(16px, 2.2vw, 24px);
+  border-bottom: 1px solid rgba(249, 249, 249, 0.24);
+}
+
+.award-card[data-tone='ochre'] .award-card-head {
+  border-bottom-color: rgba(22, 22, 22, 0.22);
+}
+
+.award-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.award-stat {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 1;
+  font-size: clamp(3.5rem, 9.6vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.award-stat-word {
+  font-size: clamp(2.85rem, 7.2vw, 6rem);
+}
+
+.award-card-body {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.award-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 1;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.award-copy {
+  font-size: clamp(0.95rem, 1.3vw, 1.125rem);
+  line-height: 1.5;
+  max-width: 58ch;
+}
+
+.award-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Act 3 & 4: Final Periwinkle Synthesis Slab */
 .hero-slab {
   grid-area: 1 / 1;
-  z-index: 2;
+  z-index: 4;
   width: min(var(--shell-max), calc(100% - 96px));
-  margin-top: 40px;
   border-radius: var(--radius-card);
   background-color: var(--tone-periwinkle);
   color: #161616;
   padding: clamp(36px, 4.5vw, 58px) clamp(28px, 5vw, 68px);
-  transform-origin: 50% 0%;
-  transform: translate3d(0, calc(50svh + 50% - 106px), 0) scale3d(0.94, 0.94, 1);
-  clip-path: inset(0% 3% 0% 3% round 36px);
-  will-change: transform, clip-path;
+  transform-origin: 50% 45%;
+  transform: translate3d(0, 108vh, 0) scale3d(0.94, 0.94, 1);
+  opacity: 0;
+  will-change: transform, opacity;
   pointer-events: none;
 }
 
@@ -432,8 +603,89 @@ ol {
 .hero-slab-inner {
   max-width: 960px;
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
+  transform: translate3d(0, 24px, 0);
   will-change: transform, opacity;
+}
+
+.slab-title-invite {
+  font-size: clamp(2.35rem, 5.8vw, 4.75rem);
+  line-height: 0.98;
+  max-width: 15ch;
+}
+
+.slab-invite-copy {
+  margin-top: 18px;
+  font-size: clamp(1.0625rem, 1.55vw, 1.25rem);
+  line-height: 1.45;
+  color: #161616;
+  max-width: 48ch;
+}
+
+.slab-actions-invite {
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.slab-scroll-note {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgba(22, 22, 22, 0.72);
+  white-space: nowrap;
+}
+
+/* Bottom Editorial Progress Strip */
+.hero-progress-hud {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  width: min(var(--shell-max), calc(100% - 96px));
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--ink-muted);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.hero-progress-hud.is-inverted {
+  color: #161616;
+}
+
+.hero-progress-chapter,
+.hero-progress-pct {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-progress-rail {
+  flex: 1;
+  height: 2px;
+  background-color: rgba(249, 249, 249, 0.22);
+  overflow: hidden;
+}
+
+.hero-progress-hud.is-inverted .hero-progress-rail {
+  background-color: rgba(22, 22, 22, 0.24);
+}
+
+.hero-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #f9f9f9;
+  transform: scaleX(0);
+  transform-origin: 0% 50%;
+  will-change: transform;
+}
+
+.hero-progress-hud.is-inverted .hero-progress-fill {
+  background-color: #161616;
 }
 
 .slab-eyebrow {
@@ -1239,11 +1491,11 @@ ol {
   }
 
   .hero-track {
-    height: 150svh;
+    height: 300svh;
   }
 
   .hero-identity {
-    padding-bottom: 68px;
+    padding-bottom: 32px;
     padding-inline: 16px;
   }
 
@@ -1259,18 +1511,44 @@ ol {
     letter-spacing: 2px;
   }
 
+  .hero-portal {
+    padding: 76px 20px 80px;
+  }
+
+  .hero-deck,
+  .hero-progress-hud {
+    width: calc(100% - 32px);
+  }
+
+  .award-card {
+    border-radius: var(--radius-card-sm);
+    padding: 24px 20px;
+    min-height: auto;
+    gap: 18px;
+  }
+
+  .award-stat {
+    font-size: clamp(2.85rem, 14vw, 4.75rem);
+  }
+
+  .award-stat-word {
+    font-size: clamp(2.35rem, 11vw, 3.75rem);
+  }
+
   .hero-slab {
     width: calc(100% - 32px);
-    margin-top: 28px;
     border-radius: var(--radius-card-sm);
-    padding: 28px 22px;
-    transform: translate3d(0, calc(50svh + 50% - 88px), 0) scale3d(0.94, 0.94, 1);
-    clip-path: inset(0% 3% 0% 3% round 24px);
+    padding: 26px 20px;
+  }
+
+  .hero-progress-hud {
+    bottom: 14px;
+    gap: 10px;
   }
 
   .slab-milestones {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
   }
 
   .cv-row {
@@ -1322,6 +1600,16 @@ ol {
 }
 
 @media (max-height: 700px) {
+  .award-card {
+    padding: 22px clamp(20px, 4vw, 48px);
+    min-height: 310px;
+    gap: 16px;
+  }
+
+  .award-stat {
+    font-size: clamp(2.8rem, 7.5vw, 5.5rem);
+  }
+
   .hero-slab {
     padding: 24px clamp(20px, 4vw, 48px);
   }
@@ -1363,7 +1651,7 @@ ol {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 36px;
+    gap: 28px;
   }
 
   .hero-identity {
@@ -1375,11 +1663,33 @@ ol {
     margin-bottom: 14px;
   }
 
-  .hero-scroll-hint {
+  .hero-scroll-hint,
+  .hero-progress-hud {
     display: none;
   }
 
+  .hero-portal {
+    position: static;
+    width: min(var(--shell-max), calc(100% - 96px));
+    border-radius: var(--radius-card);
+    padding: 36px clamp(24px, 4vw, 56px);
+  }
+
+  .hero-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .award-card {
+    min-height: auto;
+  }
+
   .hero-name-line,
+  .hero-portal,
+  .portal-line,
+  .hero-deck,
+  .award-card,
   .hero-slab,
   .hero-slab-inner {
     transform: none !important;
@@ -1391,6 +1701,10 @@ ol {
 
   .hero-slab {
     margin-top: 0;
+  }
+
+  .hero-portal {
+    width: min(var(--shell-max), calc(100% - 32px));
   }
 
   .project-card,
