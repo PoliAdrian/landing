@@ -64,6 +64,8 @@
   let lastProgressChapter = '';
   let lastProgressPct = '';
   let lastHudInverted = null;
+  let heroJumpLock = false;
+  let heroJumpTimer = 0;
 
   let allProjects = [];
   let activeCategory = 'all';
@@ -268,7 +270,7 @@
   }
 
   function updateHero(scrollY) {
-    if (!heroTrackEl || !heroSlabEl || !heroSlabInnerEl) return;
+    if (!heroTrackEl || !heroSlabEl || !heroSlabInnerEl || heroJumpLock) return;
     if (reducedMotion) {
       clearHeroInlineStyles();
       return;
@@ -922,6 +924,45 @@
           });
         }
       });
+    });
+
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      const hash = link.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return;
+
+      const currentY = window.scrollY;
+      const heroEnd = heroMetrics.top + heroMetrics.span;
+      const jumpingAcrossHero =
+        (currentY < heroEnd && hash !== '#inicio') ||
+        (currentY > 120 && hash === '#inicio');
+
+      if (!jumpingAcrossHero || reducedMotion || !heroStickyEl) return;
+
+      event.preventDefault();
+      window.clearTimeout(heroJumpTimer);
+      heroJumpLock = true;
+      heroStickyEl.classList.add('is-jumping');
+
+      heroJumpTimer = window.setTimeout(() => {
+        const top =
+          hash === '#inicio'
+            ? 0
+            : Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - 84));
+        window.scrollTo({ top, behavior: 'instant' });
+        if (window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState(null, '', hash);
+        }
+        heroJumpLock = false;
+        measureLayout();
+        tick();
+        requestAnimationFrame(() => {
+          heroStickyEl.classList.remove('is-jumping');
+        });
+      }, 150);
     });
 
     window.addEventListener('scroll', scheduleTick, { passive: true });

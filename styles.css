@@ -347,6 +347,12 @@ ol {
   overflow: clip;
   display: grid;
   place-items: center;
+  transition: opacity 0.2s ease;
+}
+
+.hero-sticky.is-jumping {
+  opacity: 0;
+  transition: opacity 0.14s ease;
 }
 
 .hero-identity {
@@ -451,10 +457,12 @@ ol {
   font-family: var(--font-display);
   font-weight: 900;
   font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 1;
-  font-size: clamp(2.45rem, 6.2vw, 5.5rem);
-  line-height: 0.98;
+  font-size: clamp(2rem, 5.1vw, 4.6rem);
+  line-height: 1.02;
   letter-spacing: -0.025em;
   color: #161616;
+  max-width: 26ch;
+  text-wrap: balance;
   opacity: 0;
   transform: translate3d(0, 34px, 0);
   will-change: transform, opacity;
@@ -597,6 +605,32 @@ ol {
   opacity: 0;
   transform: translate3d(0, 24px, 0);
   will-change: transform, opacity;
+}
+
+.slab-title-invite {
+  font-size: clamp(2.35rem, 5.8vw, 4.75rem);
+  line-height: 0.98;
+  max-width: 15ch;
+}
+
+.slab-invite-copy {
+  margin-top: 18px;
+  font-size: clamp(1.0625rem, 1.55vw, 1.25rem);
+  line-height: 1.45;
+  color: #161616;
+  max-width: 48ch;
+}
+
+.slab-actions-invite {
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.slab-scroll-note {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgba(22, 22, 22, 0.72);
+  white-space: nowrap;
 }
 
 /* Bottom Editorial Progress Strip */
