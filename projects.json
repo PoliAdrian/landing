@@ -109,8 +109,8 @@
       "hidden": false
     },
     {
-      "id": "valenbisi",
-      "title": "ValenBisi",
+      "id": "valenba",
+      "title": "Valenba",
       "tag": "Predicción urbana",
       "category": "ia",
       "year": "2026",
@@ -118,10 +118,10 @@
       "summary": "Predicción de disponibilidad de bicicletas en estaciones de València mediante series temporales y API rápida.",
       "stack": "FastAPI · Prophet · React",
       "image": "",
-      "url": "https://valenbisi.sabalab.es",
-      "repo": "https://github.com/Gabriel-Borras/valenba",
+      "url": "https://valenba.sabalab.es",
+      "repo": "https://github.com/iavalenba-lang/valenba",
       "monogram": "VB",
-      "plateLabel": "valenbisi.sabalab.es",
+      "plateLabel": "valenba.sabalab.es",
       "order": 7,
       "hidden": false
     }
